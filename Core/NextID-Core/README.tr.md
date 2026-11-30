@@ -12,6 +12,17 @@ NextID için ortak açık kaynak kimlik ve erişim yönetimi temeli. Özgün kay
 
 NextOpenSource normal şekilde klonlandığında kaynak ağacının tamamı gelir; submodule başlatmak gerekmez. NextID bu sabit kaynak sürümünü derleme girdisi olarak kullanabilir. Yerelleştirilmiş veri, temalar, eklentiler, Dockerfile ve ürün yapılandırması kendi bağımsız ürün deposunda kalır.
 
-Mevcut kişisel NextID, Core konteyner imajı üzerine NextLog dinleyicisi eklentisini ekler. Gelecekteki HCC teslimat modeli özgün Keycloak kaynak kodunu, incelenmiş Core derleme çıktısını ve özelleştirilmiş NextID ürün imajını ayırır. Bu kaynak kaydı derleme veya imaj yayını yetkisi vermez. Tekrarlanabilir derleme için kesin NextOpenSource commit'ini ve imaj özetini kaydet; değişken `latest` etiketine güvenme. Depo herkese açıktır; Dockerfile'a kimlik bilgisi yazma.
+HCC NextID ürünü bu sabit Keycloak kaynağını derleyip NextLog dinleyicisi eklentisini ekler. Kurum yapılandırması NextConfig tarafından ayrı imaj katmanında uygulanır. Aşağıdaki komutlar yerel Core imajı oluşturur; kayıt deposuna sürüm yayımlamaz. Tekrarlanabilir derleme için kesin NextOpenSource commit'ini ve imaj özetini kaydet; değişken `latest` etiketine güvenme. Depo herkese açıktır; Dockerfile'a kimlik bilgisi yazma.
 
 Üst kaynak kopyası yalnızca incelenmiş PR ile güncellenir; kesin ağaç özeti doğrulanır, lisans ve bildirimler korunur; üretim öncesi NextSecurity değerlendirmesi, derleme ve regresyon testi yapılır. Otomatik güncelleme veya yayın etkin değildir.
+
+## Docker
+
+```bash
+# From nextopensource/Core/NextID-Core with source/ checked out:
+docker build -t hcc/nextid-core:26.8.2 .
+# Generic development Core only (supply bootstrap secrets at runtime):
+docker run --rm -p 127.0.0.1:8080:8080 --env-file /secure/path/core.env hcc/nextid-core:26.8.2
+```
+
+For the configured Harran product, use `human-centered-computing/nextid` and the Dockerfile/Compose under `nextconfig/harran.edu.tr/NextID`; that factory fetches the pinned Core itself. This Core Dockerfile does not contain institution configuration. Original upstream files under `source/` are unchanged.
