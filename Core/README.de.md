@@ -33,5 +33,6 @@ Core/
 | Komponente | Upstream | Revision | Lizenz | Status |
 |---|---|---|---|---|
 | [NextID-Core](NextID-Core/README.md) | [Keycloak](https://github.com/keycloak/keycloak) | [`26.8.2`](https://github.com/keycloak/keycloak/commit/e514445f9dcdabc5bdcf67cab56c1e49655de067) | Apache-2.0 | Vollständiger unveränderter Quellstand; Sicherheits-/Build-Prüfung ausstehend |
+| [NextLedger-Core](NextLedger-Core/README.md) | [CometBFT](https://github.com/cometbft/cometbft) | [`v0.40.0`](https://github.com/cometbft/cometbft/commit/0880b4d378f347ab16e54ec677ff50d803f37d62) | Apache-2.0 | Fixiertes Quellcode-Submodul; Sicherheits-/Build-Prüfung ausstehend |
 
 Weitere Komponenten nach Prüfung und Autorisierung.
