@@ -33,5 +33,6 @@ Core/
 | المكون | الأصل | الإصدار | الترخيص | الحالة |
 |---|---|---|---|---|
 | [NextID-Core](NextID-Core/README.md) | [Keycloak](https://github.com/keycloak/keycloak) | [`26.8.2`](https://github.com/keycloak/keycloak/commit/e514445f9dcdabc5bdcf67cab56c1e49655de067) | Apache-2.0 | نسخة مصدر كاملة غير معدلة؛ تحقق الأمن والبناء معلق |
+| [NextLedger-Core](NextLedger-Core/README.md) | [CometBFT](https://github.com/cometbft/cometbft) | [`v0.40.0`](https://github.com/cometbft/cometbft/commit/0880b4d378f347ab16e54ec677ff50d803f37d62) | Apache-2.0 | وحدة مصدر فرعية مثبتة؛ مراجعة الأمن والبناء معلقة |
 
 أضف مكونات أخرى بعد المراجعة والتفويض.
