@@ -12,6 +12,17 @@ Shared open-source identity and access management foundation for NextID. Origina
 
 A normal clone of NextOpenSource contains the complete source tree; no submodule initialization is needed. NextID can use the pinned source as build input. Its own independent repository holds localized data, themes, extensions, Dockerfile and product configuration.
 
-The existing personal NextID is based on a Core container image and adds a NextLog listener extension. The future HCC delivery model separates original Keycloak source, reviewed Core build artifact and customized NextID product image. Neither a build nor image publication is authorized by this source registration. For build reproducibility, record the exact NextOpenSource commit and resulting image digest; avoid relying on floating `latest`. This repository is public; do not place credentials in Dockerfiles.
+The HCC NextID product builds this pinned Keycloak source and adds its NextLog listener extension. Institution configuration is applied by NextConfig in a separate image layer. The commands below build a local Core image; they do not publish a registry release. For build reproducibility, record the exact NextOpenSource commit and resulting image digest; avoid relying on floating `latest`. This repository is public; do not place credentials in Dockerfiles.
 
 Update the upstream snapshot only through a reviewed PR, verify exact expected tree, retain upstream license and notices, and perform NextSecurity assessment, build and regression tests before production use. No automatic update or publication is enabled.
+
+## Docker
+
+```bash
+# From nextopensource/Core/NextID-Core with source/ checked out:
+docker build -t hcc/nextid-core:26.8.2 .
+# Generic development Core only (supply bootstrap secrets at runtime):
+docker run --rm -p 127.0.0.1:8080:8080 --env-file /secure/path/core.env hcc/nextid-core:26.8.2
+```
+
+For the configured Harran product, use `human-centered-computing/nextid` and the Dockerfile/Compose under `nextconfig/harran.edu.tr/NextID`; that factory fetches the pinned Core itself. This Core Dockerfile does not contain institution configuration. Original upstream files under `source/` are unchanged.
