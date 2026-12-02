@@ -1,3 +1,6 @@
 [submodule "Core/NextLedger-Core/source"]
 	path = Core/NextLedger-Core/source
 	url = https://github.com/cometbft/cometbft.git
+[submodule "Core/NextCode-Core/source"]
+	path = Core/NextCode-Core/source
+	url = https://codeberg.org/forgejo/forgejo.git

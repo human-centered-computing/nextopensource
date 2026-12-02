@@ -32,3 +32,7 @@ Core/
 | [NextLedger-Core](NextLedger-Core/README.tr.md) | [CometBFT](https://github.com/cometbft/cometbft) | [`v0.40.0`](https://github.com/cometbft/cometbft/commit/0880b4d378f347ab16e54ec677ff50d803f37d62) | Apache-2.0 | Sabit kaynak submodule; güvenlik/derleme incelemesi bekliyor |
 
 Yeni bileşenleri ilgili inceleme ve yetkilendirmeden sonra ekle.
+
+## NextCode-Core — Forgejo
+
+[NextCode-Core](NextCode-Core/README.tr.md) · `v17.0.2` · GPL-3.0-or-later.
