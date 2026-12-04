@@ -37,7 +37,18 @@ PY
 # and only this one file is mounted read-only into the test container.
 chmod 0644 "$NEXTSTORAGE_CORE_IAM_FILE"
 signed() {
-  curl -sS --max-time 10 --noproxy '*' --aws-sigv4 'aws:amz:us-east-1:s3' -u "$(cat "$work/$1.auth")" "${@:2}"
+  local identity="$1" payload_hash arg
+  shift
+  payload_hash="$(printf '' | sha256sum | cut -d' ' -f1)"
+  local -a args=("$@")
+  for ((n=0;n<${#args[@]};n++)); do
+    if [[ "${args[n]}" == --upload-file ]]; then
+      payload_hash="$(sha256sum "${args[n+1]}" | cut -d' ' -f1)"
+      break
+    fi
+  done
+  curl -sS --max-time 10 --noproxy '*' --aws-sigv4 'aws:amz:us-east-1:s3' \
+    -H "x-amz-content-sha256: $payload_hash" -u "$(cat "$work/$identity.auth")" "$@"
 }
 wait_for_s3() {
   local p="$1" c=000 addr="" i
@@ -61,7 +72,19 @@ wait_for_s3() {
 compose "$project" up -d
 addr="$(wait_for_s3 "$project")"
 object="http://$addr/pilot-a/fixture.txt"
-signed a --fail --upload-file "$work/fixture.txt" "$object" >/dev/null
+upload_status="$(signed a --upload-file "$work/fixture.txt" -o "$work/upload-response.xml" -w '%{http_code}' "$object")"
+if [[ "$upload_status" != 200 ]]; then
+  printf 'Authenticated upload returned HTTP %s\n' "$upload_status" >&2
+  python3 - "$work/upload-response.xml" <<'PY'
+import sys, xml.etree.ElementTree as ET
+try:
+    code = ET.parse(sys.argv[1]).getroot().findtext("Code")
+    print("S3 error code:", code)
+except ET.ParseError:
+    print("S3 returned no parseable error code")
+PY
+  exit 1
+fi
 signed a --fail -o "$work/download.txt" "$object"
 cmp "$work/fixture.txt" "$work/download.txt"
 test "$(signed b -o /dev/null -w '%{http_code}' "$object")" = 403
