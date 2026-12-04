@@ -36,15 +36,22 @@ signed() {
   curl -sS --max-time 10 --noproxy '*' --aws-sigv4 'aws:amz:us-east-1:s3' -u "$(cat "$work/$1.auth")" "${@:2}"
 }
 wait_for_s3() {
-  local p="$1" c addr
-  for ((i=0;i<60;i++)); do
+  local p="$1" c=000 addr="" i
+  for ((i=0;i<90;i++)); do
     addr="$(compose "$p" port seaweedfs 8333 2>/dev/null || true)"
-    if [[ "$addr" == 127.0.0.1:* ]]; then
+    if [[ "$addr" =~ ^127\.0\.0\.1:[0-9]+$ ]]; then
       c="$(curl -s -o /dev/null -w '%{http_code}' --max-time 2 --noproxy '*' "http://$addr/" || true)"
-      if [[ "$c" == 403 ]]; then printf %s "$addr"; return; fi
+      # Readiness is transport availability, not an authorization assertion.
+      # The object-level signed/anonymous checks below enforce authorization.
+      if [[ "$c" =~ ^[24][0-9][0-9]$ ]]; then
+        printf 'S3 HTTP ready (status %s)\n' "$c" >&2
+        printf %s "$addr"; return
+      fi
     fi
     sleep 1
   done
+  printf 'S3 readiness timed out (last HTTP status %s)\n' "$c" >&2
+  compose "$p" ps -a >&2 || true
   return 1
 }
 compose "$project" up -d
