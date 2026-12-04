@@ -23,12 +23,16 @@ import json, pathlib, secrets, sys
 d = pathlib.Path(sys.argv[1])
 identities = []
 for suffix in ("a", "b"):
-    access = "pilot" + suffix + secrets.token_hex(8)
-    secret = secrets.token_hex(24)
-    (d / (suffix + ".auth")).write_text(access + ":" + secret)
-    identities.append({"name": "pilot-" + suffix,
-                       "credentials": [{"accessKey": access, "secretKey": secret}],
-                       "actions": ["Read:pilot-" + suffix, "Write:pilot-" + suffix]})
+    bucket = "pilot-" + suffix
+    for role in ("", "-bootstrap"):
+        key = suffix + role
+        access = "pilot" + suffix + secrets.token_hex(8)
+        secret = secrets.token_hex(24)
+        (d / (key + ".auth")).write_text(access + ":" + secret)
+        identities.append({"name": bucket + role,
+                           "account": {"id": bucket, "displayName": bucket},
+                           "credentials": [{"accessKey": access, "secretKey": secret}],
+                           "actions": ["Admin:" + bucket] if role else ["Read:" + bucket, "Write:" + bucket]})
 (d / "s3.json").write_text(json.dumps({"identities": identities}))
 (d / "fixture.txt").write_text("NextStorage Core: synthetic recovery fixture\n")
 PY
@@ -37,13 +41,13 @@ PY
 # and only this one file is mounted read-only into the test container.
 chmod 0644 "$NEXTSTORAGE_CORE_IAM_FILE"
 signed() {
-  local identity="$1" payload_hash arg
+  local identity="$1" payload_hash n
   shift
-  payload_hash="$(printf '' | sha256sum | cut -d' ' -f1)"
+  payload_hash="$(python3 -c 'import hashlib; print(hashlib.sha256(b"").hexdigest())')"
   local -a args=("$@")
   for ((n=0;n<${#args[@]};n++)); do
     if [[ "${args[n]}" == --upload-file ]]; then
-      payload_hash="$(sha256sum "${args[n+1]}" | cut -d' ' -f1)"
+      payload_hash="$(python3 -c 'import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "${args[n+1]}")"
       break
     fi
   done
@@ -71,6 +75,10 @@ wait_for_s3() {
 }
 compose "$project" up -d
 addr="$(wait_for_s3 "$project")"
+# Explicit owners create their own buckets before scoped application credentials write.
+for tenant in a b; do
+  signed "$tenant-bootstrap" --fail -X PUT "http://$addr/pilot-$tenant" >/dev/null
+done
 object="http://$addr/pilot-a/fixture.txt"
 upload_status="$(signed a --upload-file "$work/fixture.txt" -o "$work/upload-response.xml" -w '%{http_code}' "$object")"
 if [[ "$upload_status" != 200 ]]; then
