@@ -1,0 +1,44 @@
+name: NextStorage Core isolated Docker pilot
+on:
+  push:
+    branches:
+      - core/nextstorage-seaweedfs
+    paths:
+      - Core/NextStorage-Core/**
+      - .github/workflows/nextstorage-core-pilot.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@ba7bc0a3fef59531c69a25acd34668d6d3fe6f22
+      - name: Verify the pinned release image and exact source revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          lock=Core/NextStorage-Core/upstream.lock.json
+          tag="$(jq -er .tag "$lock")"
+          commit="$(jq -er .commit "$lock")"
+          [[ "$tag" == "4.56" && "$commit" == "604d3910123912cf3e0e4208b0bd38f117373fa7" ]]
+          upstream=docker.io/chrislusf/seaweedfs
+          digest="$(docker buildx imagetools inspect "$upstream:$tag" --format '{{.Manifest.Digest}}')"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          image="$upstream@$digest"
+          cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity "https://github.com/seaweedfs/seaweedfs/.github/workflows/container_release_unified.yml@refs/tags/$tag" \
+            "$image" > /dev/null
+          docker pull "$image"
+          revision="$(docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')"
+          [[ "$revision" == "$commit" ]]
+          printf 'NEXTSTORAGE_CORE_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
+          printf 'Verified release image: `%s`\n' "$image" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test authenticated storage, denied access and separate-volume restore
+        shell: bash
+        run: bash Core/NextStorage-Core/smoke-pilot.sh
