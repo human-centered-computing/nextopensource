@@ -1,0 +1,6 @@
+# Non-production acceptance — NextStorage-Core
+
+1. Verify the pinned source, license/dependencies and exact test artifact; review support and advisories. Use isolated Docker volumes, test-only credentials, no public listener and no connections to production storage. Pin a verified artifact digest or build from the exact source. Do not use a floating tag.
+2. Use synthetic PDF/image fixtures. Through the same NextStorage API intended for NextVote: upload, retrieve and match checksums; reject access from another synthetic institution, expired links and revoked permissions. Test interrupted and large uploads. Record required S3 operations and the precise behavior observed, not blanket S3 parity.
+3. Back up object data plus metadata and needed configuration securely; restore into a separate environment and verify checksums, version references and access policy. Rehearse rollback without deleting or overwriting the original data. Keep MinIO untouched.
+4. Document release/artifact, tests, gaps, security and licensing review; request independent acceptance before proceeding. Any production migration needs a separate plan, verified backup/restore and explicit approval. No installation or test execution is claimed by this document.
