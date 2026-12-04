@@ -32,6 +32,10 @@ for suffix in ("a", "b"):
 (d / "s3.json").write_text(json.dumps({"identities": identities}))
 (d / "fixture.txt").write_text("NextStorage Core: synthetic recovery fixture\n")
 PY
+# Upstream entrypoint drops privileges to UID 1000. The bind-mounted config
+# must be readable by that user; the host work directory remains mode 0700
+# and only this one file is mounted read-only into the test container.
+chmod 0644 "$NEXTSTORAGE_CORE_IAM_FILE"
 signed() {
   curl -sS --max-time 10 --noproxy '*' --aws-sigv4 'aws:amz:us-east-1:s3' -u "$(cat "$work/$1.auth")" "${@:2}"
 }
