@@ -36,3 +36,7 @@ Add further components after relevant review and authorization.
 ## NextCode-Core — Forgejo
 
 [NextCode-Core](NextCode-Core/README.md) · `v17.0.2` · GPL-3.0-or-later.
+
+## NextStorage-Core — SeaweedFS
+
+[NextStorage-Core](NextStorage-Core/README.md) · [4.56 pilot candidate](https://github.com/seaweedfs/seaweedfs/releases/tag/4.56) · Apache-2.0. Provenance recorded; source import and production acceptance pending.

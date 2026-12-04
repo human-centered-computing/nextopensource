@@ -1,0 +1,20 @@
+services:
+  seaweedfs:
+    image: ${NEXTSTORAGE_CORE_IMAGE:?Set NEXTSTORAGE_CORE_IMAGE to the verified release digest}
+    command:
+      - mini
+      - -dir=/data
+      - -s3.config=/run/pilot/s3.json
+      - -s3.iam=false
+      - -admin.allowInsecureBind=false
+      - -webdav.allowInsecureBind=false
+    ports:
+      - "127.0.0.1::8333"
+    volumes:
+      - pilot_data:/data
+      - type: bind
+        source: ${NEXTSTORAGE_CORE_IAM_FILE:?Set NEXTSTORAGE_CORE_IAM_FILE to the generated test-only file}
+        target: /run/pilot/s3.json
+        read_only: true
+volumes:
+  pilot_data:
