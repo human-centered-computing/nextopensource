@@ -32,7 +32,7 @@ NextRoadmap onaylı proje analizini, NextOpenSource ayrıntılı üst kaynak de�
 
 ## Projeler
 
-Henüz projeye özel çalışmaya başlanmamıştır.
+- [NextData](NextData/README.md) — PostgreSQL, ClickHouse, Apache Parquet.
 
 ## Ortak politika
 

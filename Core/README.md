@@ -40,3 +40,9 @@ Add further components after relevant review and authorization.
 ## NextStorage-Core — SeaweedFS
 
 [NextStorage-Core](NextStorage-Core/README.md) · [4.56 pilot candidate](https://github.com/seaweedfs/seaweedfs/releases/tag/4.56) · Apache-2.0. Provenance recorded; source import and production acceptance pending.
+
+## NextData shared foundations
+
+- [PostgreSQL-Core](PostgreSQL-Core/README.md) — 17.12, PostgreSQL License.
+- [ClickHouse-Core](ClickHouse-Core/README.md) — 26.8.75.5 LTS, Apache-2.0.
+- [Apache Parquet](Apache-Parquet-Format/README.md) — format reference / Apache-2.0.

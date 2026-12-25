@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "component": "PostgreSQL-Core",
+  "upstream": "https://github.com/postgres/postgres",
+  "tag": "REL_17_12",
+  "commit": "702b3dc86d35bcc08c8e23cffa3c4d9fe9d32c85",
+  "license": "PostgreSQL",
+  "licenseFile": "COPYRIGHT",
+  "scope": "isolated pilot; production review pending",
+  "verified": "2026-12-25",
+  "sourceStrategy": "pinned git submodule reference, checkout not included",
+  "artifact": {
+    "version": "17.12",
+    "image": "postgres:17",
+    "digest": "sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49",
+    "reference": "postgres:17@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49"
+  },
+  "sourceBuildVerified": false
+}

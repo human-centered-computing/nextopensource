@@ -4,3 +4,9 @@
 [submodule "Core/NextCode-Core/source"]
 	path = Core/NextCode-Core/source
 	url = https://codeberg.org/forgejo/forgejo.git
+[submodule "Core/PostgreSQL-Core/source"]
+	path = Core/PostgreSQL-Core/source
+	url = https://github.com/postgres/postgres.git
+[submodule "Core/ClickHouse-Core/source"]
+	path = Core/ClickHouse-Core/source
+	url = https://github.com/ClickHouse/ClickHouse.git

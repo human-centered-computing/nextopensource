@@ -1,0 +1,3 @@
+# NextData — upstream work record
+
+Registered 2026-12-25. Reuse [PostgreSQL-Core](../Core/PostgreSQL-Core/README.md) for the relational foundation, [ClickHouse-Core](../Core/ClickHouse-Core/README.md) for analytics/time series and [Apache Parquet](../Core/Apache-Parquet-Format/README.md) as a file format implemented by the pinned engine. Core holds upstream source references, public provenance and immutable artifact references. The independent NextData repository owns product logic and NextSetup owns orchestration. No copied upstream trees in consuming modules. Production release requires independent license, SBOM, source-build and security/acceptance review. TimescaleDB was a comparison candidate only; not selected or acquired.

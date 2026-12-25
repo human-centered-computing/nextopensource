@@ -31,7 +31,7 @@ La biblioteca [Core](Core/README.md) conserva código abierto reutilizable de te
 
 ## Proyectos
 
-No se ha iniciado trabajo específico de ningún proyecto.
+- [NextData](NextData/README.md) — PostgreSQL, ClickHouse y Apache Parquet.
 
 ## Política común
 

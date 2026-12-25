@@ -32,7 +32,7 @@ NextRoadmap owns approved project analysis; NextOpenSource owns detailed upstrea
 
 ## Projects
 
-No project-specific work has been initiated yet.
+- [NextData](NextData/README.md) — PostgreSQL, ClickHouse, Apache Parquet.
 
 ## Shared policy
 
