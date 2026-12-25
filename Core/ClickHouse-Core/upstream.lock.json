@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "component": "ClickHouse-Core",
+  "upstream": "https://github.com/ClickHouse/ClickHouse",
+  "tag": "v26.8.75.5-lts",
+  "commit": "8a35a39cd3d10ff911d36d1c6d17fad258ef011e",
+  "license": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "scope": "isolated pilot; production review pending",
+  "verified": "2026-12-25",
+  "sourceStrategy": "pinned git submodule reference, checkout not included",
+  "artifact": {
+    "version": "26.8.75.5",
+    "image": "clickhouse/clickhouse-server:26.8.75.5",
+    "digest": "sha256:2f548b4632e55e93297649ce2f2a0ce3074b75cace2a8e160dc44d42674634e2",
+    "reference": "clickhouse/clickhouse-server:26.8.75.5@sha256:2f548b4632e55e93297649ce2f2a0ce3074b75cace2a8e160dc44d42674634e2"
+  },
+  "sourceBuildVerified": false
+}

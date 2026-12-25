@@ -31,7 +31,7 @@ NextRoadmap analîza projeya pejirandî diparêze; NextOpenSource nirxandin û t
 
 ## Proje
 
-Hîn karek taybet ji bo projeyekê nehatiye destpêkirin.
+- [NextData](NextData/README.md) — PostgreSQL, ClickHouse û Apache Parquet.
 
 ## Polîtîkaya hevpar
 

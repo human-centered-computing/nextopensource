@@ -31,7 +31,7 @@ NextRoadmap は承認済みのプロジェクト分析、NextOpenSource は詳�
 
 ## プロジェクト
 
-個別プロジェクトの作業はまだ始まっていません。
+- [NextData](NextData/README.md) — PostgreSQL、ClickHouse、Apache Parquet。
 
 ## 共通ポリシー
 

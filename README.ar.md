@@ -34,7 +34,7 @@
 
 ## المشاريع
 
-لم يبدأ عمل خاص بأي مشروع بعد.
+- [NextData](NextData/README.md) — PostgreSQL وClickHouse وApache Parquet.
 
 ## السياسات المشتركة
 

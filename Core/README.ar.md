@@ -39,3 +39,9 @@ Core/
 ## NextCode-Core — Forgejo
 
 [NextCode-Core](NextCode-Core/README.ar.md) · `v17.0.2` · GPL-3.0-or-later.
+
+## NextData — المكونات المشتركة
+
+- [PostgreSQL-Core](PostgreSQL-Core/README.md) — 17.12, PostgreSQL License.
+- [ClickHouse-Core](ClickHouse-Core/README.md) — 26.8.75.5 LTS, Apache-2.0.
+- [Apache Parquet](Apache-Parquet-Format/README.md) — format reference / Apache-2.0.

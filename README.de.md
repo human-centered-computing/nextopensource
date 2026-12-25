@@ -34,7 +34,7 @@ NextRoadmap verantwortet die genehmigte Analyse, NextOpenSource die detaillierte
 
 ## Projekte
 
-Noch keine projektspezifische Arbeit begonnen.
+- [NextData](NextData/README.md) — PostgreSQL, ClickHouse und Apache Parquet.
 
 ## Gemeinsame Richtlinien
 
